@@ -1,0 +1,65 @@
+# INSTALLATION GUIDE
+
+## PREDUVJETI
+Windows 10/11 + WSL2 ili macOS/Linux, 8GB RAM, internet
+
+## 1. WSL2 (Windows)
+PowerShell (Admin): `wsl --install` → Restart
+
+## 2. Ubuntu
+Instaliraj Ubuntu 22.04 LTS iz Microsoft Store-a. Pokreni pa:
+`sudo apt update && sudo apt upgrade -y`
+
+## 3. Node.js
+`curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash`
+Restart terminala.
+`nvm install --lts && nvm use --lts`
+Provjera: `node -v` `npm -v`
+
+## 4. Rust
+`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` → odaberi 1
+`source "$HOME/.cargo/env"`
+Provjera: `rustc --version` `cargo --version`
+
+## 5. Solana CLI
+`sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"`
+`export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"`
+Provjera: `solana --version`
+
+## 6. Konfiguracija Devnet
+`solana config set --url https://api.devnet.solana.com`
+`solana-keygen new` (spremi seed)
+`solana address`
+`solana airdrop 2`
+`solana balance`
+
+## 7. Anchor Framework
+`cargo install --git https://github.com/coral-xyz/anchor avm --locked --force`
+Restart terminala.
+`avm install latest && avm use latest`
+`anchor --version`
+
+## 8. Yarn
+`npm install --global yarn`
+`yarn -v`
+
+## 9. Kloniranje projekta
+`git clone <repo-url>`
+`cd voting-dapp`
+`yarn install`
+
+## 10. Build i deploy smart contracta
+Terminal 1: `solana-test-validator`
+Terminal 2: `anchor build` → `anchor deploy` (zabilježi Program ID)
+
+## 11. Frontend
+`cd app`
+`yarn install`
+`yarn dev` → http://localhost:3000
+
+## 12. Testiranje
+`anchor test`
+
+## 13. Deploy na Vercel
+`npm install -g vercel`
+`vercel`
